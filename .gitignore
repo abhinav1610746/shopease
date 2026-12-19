@@ -1,0 +1,27 @@
+# Android / Gradle build outputs & caches
+.gradle/
+**/.gradle/
+build/
+**/build/
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local machine config
+local.properties
+**/local.properties
+
+# Signing keys & secrets (NEVER commit!)
+*.jks
+*.keystore
+**/google-services.json
+**/serviceAccountKey.json
+.env
+
+# Node / misc
+node_modules/
+**/node_modules/
+.DS_Store
+Thumbs.db

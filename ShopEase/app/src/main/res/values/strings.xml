@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShopEase</string>
+    <string name="app_tagline">Smart Shopping, Delivered Fast</string>
+    <string name="search_hint">Search smartphones, fashion, electronics...</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_categories">Categories</string>
+    <string name="nav_wishlist">Wishlist</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Auth -->
+    <string name="login">Sign In</string>
+    <string name="signup">Create Account</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="logout">Sign Out</string>
+    <string name="welcome_back">Welcome Back</string>
+    <string name="create_account_subtitle">Join ShopEase for exclusive deals &amp; fast delivery</string>
+
+    <!-- Home -->
+    <string name="shop_by_category">Shop by Category</string>
+    <string name="featured_products">Featured Products</string>
+    <string name="trending_now">Trending Now</string>
+    <string name="recommended_for_you">Recommended For You</string>
+    <string name="view_all">View All</string>
+
+    <!-- Product -->
+    <string name="add_to_cart">Add to Cart</string>
+    <string name="buy_now">Buy Now</string>
+    <string name="in_stock">In Stock</string>
+    <string name="out_of_stock">Out of Stock</string>
+    <string name="reviews_title">Ratings &amp; Reviews</string>
+    <string name="write_review">Write a Review</string>
+
+    <!-- Cart & Checkout -->
+    <string name="cart_title">My Cart</string>
+    <string name="wishlist_title">My Wishlist</string>
+    <string name="proceed_to_checkout">Proceed to Checkout</string>
+    <string name="apply_coupon">Apply</string>
+    <string name="place_order">Place Order</string>
+    <string name="move_to_cart">Move to Cart</string>
+
+    <!-- Orders -->
+    <string name="my_orders">My Orders</string>
+    <string name="order_details">Order Details</string>
+    <string name="track_order">Order Tracking</string>
+    <string name="cancel_order">Cancel Order</string>
+    <string name="return_refund">Return / Refund</string>
+    <string name="download_invoice">Download Invoice</string>
+
+    <!-- Currency -->
+    <string name="rupee_symbol">₹</string>
+</resources>

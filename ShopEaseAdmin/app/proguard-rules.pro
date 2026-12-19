@@ -1,0 +1,5 @@
+-keep class com.shopease.admin.data.model.** { *; }
+-keepclassmembers class com.shopease.admin.data.model.** { *; }
+-keepattributes Signature
+-keepattributes *Annotation*
+-dontwarn sun.misc.**

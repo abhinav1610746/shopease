@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase Admin — Operations & Analytics Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- Admin Auth Gate -->
+  <div id="authGate" class="auth-gate" hidden>
+    <div class="auth-card">
+      <div class="brand-row" style="justify-content:center;margin-bottom:18px">
+        <span class="brand-icon">SE</span>
+        <div>
+          <div class="brand-title">ShopEase</div>
+          <div class="brand-sub">Admin Console</div>
+        </div>
+      </div>
+      <h1>Admin Sign In</h1>
+      <p class="muted">Manage products, orders, customers, coupons & live analytics synced with the ShopEase storefront.</p>
+      <div class="demo-pill">
+        <span><strong>Demo:</strong> admin@shopease.in / admin123</span>
+        <button type="button" class="link-btn" id="btnAutoFillAdmin">Auto-fill</button>
+      </div>
+      <div class="field">
+        <label>Admin Email</label>
+        <input id="adminEmail" type="email" placeholder="admin@shopease.in" autocomplete="username" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input id="adminPassword" type="password" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+      <button type="button" class="btn btn-primary full" id="btnAdminLogin">Sign In to Admin Panel</button>
+      <div style="text-align:center;margin-top:14px">
+        <a href="index.html" class="link-btn" style="text-decoration:none">← Back to Storefront</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Admin Shell -->
+  <div id="adminShell" class="shell" hidden>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div class="brand-row">
+          <span class="brand-icon">SE</span>
+          <div>
+            <div class="brand-title">ShopEase</div>
+            <div class="brand-sub">Admin Console</div>
+          </div>
+        </div>
+        <button type="button" class="icon-close-sb" id="btnCloseSb" aria-label="Close menu">×</button>
+      </div>
+
+      <nav class="side-nav" aria-label="Admin Navigation">
+        <div class="nav-group-label">Overview</div>
+        <button type="button" class="side-link active" data-tab="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+
+        <div class="nav-group-label">Catalog</div>
+        <button type="button" class="side-link" data-tab="products">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+          <span>Products</span>
+          <em id="sbProductCount">0</em>
+        </button>
+        <button type="button" class="side-link" data-tab="categories">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>Categories</span>
+        </button>
+
+        <div class="nav-group-label">Sales & CRM</div>
+        <button type="button" class="side-link" data-tab="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Orders</span>
+          <em id="sbOrderCount" class="warn">0</em>
+        </button>
+        <button type="button" class="side-link" data-tab="customers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Customers</span>
+        </button>
+        <button type="button" class="side-link" data-tab="returns">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span>Returns & Refunds</span>
+          <em id="sbReturnCount" class="danger" hidden>0</em>
+        </button>
+
+        <div class="nav-group-label">Marketing</div>
+        <button type="button" class="side-link" data-tab="coupons">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span>Coupons & Offers</span>
+        </button>
+        <button type="button" class="side-link" data-tab="reviews">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Reviews</span>
+        </button>
+
+        <div class="nav-group-label">System</div>
+        <button type="button" class="side-link" data-tab="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <a href="../ShopEaseAdmin-debug.apk" download class="store-link">⬇ Download Admin APK</a>
+        <a href="index.html" class="store-link">↗ View Live Storefront</a>
+        <button type="button" class="btn-logout-sb" id="btnAdminLogout">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="hamburger" id="btnOpenSb" aria-label="Open menu">☰</button>
+          <div>
+            <h2 id="pageTitle">Dashboard</h2>
+            <p id="pageSub" class="muted-sm">Live snapshot of ShopEase store performance</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="sync-badge" id="syncBadge">● Live Local Sync</span>
+          <button type="button" class="btn btn-outline btn-sm" id="btnExportJson">Export JSON</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnQuickAddProduct">+ Add Product</button>
+          <div class="admin-chip">
+            <span class="avatar">AD</span>
+            <span class="admin-name">Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="adminRoot"></main>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="firebase-config.js"></script>
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
