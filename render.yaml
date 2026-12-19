@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: shopease-storefront
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*.apk
+        name: Content-Type
+        value: application/vnd.android.package-archive
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+    routes:
+      - type: redirect
+        source: /
+        destination: /shopease-web/index.html
+      - type: redirect
+        source: /admin
+        destination: /shopease-web/admin.html
+      - type: redirect
+        source: /apk
+        destination: /ShopEase-debug.apk
+      - type: redirect
+        source: /admin-apk
+        destination: /ShopEaseAdmin-debug.apk
